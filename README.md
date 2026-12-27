@@ -8,47 +8,7 @@
 
 ## 系统架构
 
-```mermaid
-flowchart TD
-    Q["User Question"] --> B["single_agent"]
-    Q --> P["Planner (1-4 atomic needs)"]
-
-    subgraph KB ["Local Hybrid Retrieval (Shared)"]
-        direction LR
-        BM25["SQLite FTS5 BM25"] --> RRF["RRF (k=60)"]
-        DENSE["bge-small-en-v1.5 Dense"] --> RRF
-        RRF --> CE["bge-reranker-base"]
-    end
-
-    subgraph SA ["single_agent"]
-        B --> B_LOOP["Serial search / read_window loop"]
-        B_LOOP --> B_CHK["Verbatim offset check"]
-        B_CHK --> B_OUT["Answer / Abstain"]
-    end
-
-    subgraph MA ["multi_agent"]
-        P --> W1["Worker 1 (isolated context)"]
-        P --> W2["Worker 2..k (isolated context)"]
-        W1 --> REC["Fallback (refined_query) + CE-scored expand"]
-        W2 --> REC
-        REC --> GATE{"All-missing gate"}
-        GATE -- "0 verified quotes" --> ABS["Abstain"]
-        GATE -- ">=1 verified quote" --> PACK["Context packing (<=6 windows / 2400 tok)"]
-        PACK --> WR["Writer (EvidenceRef temp-copy commit)"]
-        WR --> C_OUT["Draft + EvidenceStore"]
-    end
-
-    subgraph MAV ["multi_agent_verifier"]
-        C_OUT --> LEDGER["SQLite RunLedger (paired SHA-256)"]
-        LEDGER --> VER["Verifier (same visible_windows)"]
-        VER --> D_OUT["keep / abstain / replace"]
-    end
-
-    B_LOOP -.-> KB
-    W1 -.-> KB
-    W2 -.-> KB
-    REC -.-> KB
-```
+![Architecture](assets/architecture.svg)
 
 三种架构共享同一套检索工具、硬预算限制（每次最多 4 次检索、16 个 chunk、1 次窗口扩展、16 条证据、7 次 LLM 调用、90s 超时）以及字符级原句校验（`body[start:end] == quote`）：
 

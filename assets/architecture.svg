@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300" role="img" aria-label="MultiHop Agentic RAG Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .kicker { font-size: 11px; font-weight: 600; fill: #64748b; letter-spacing: 0.3px; }
+      .meta { font-size: 11px; fill: #94a3b8; }
+      .title { font-size: 13.5px; font-weight: 600; fill: #0f172a; }
+      .sub { font-size: 11px; fill: #475569; }
+      .box-sm { font-size: 12px; font-weight: 500; fill: #1e293b; }
+      .foot { font-size: 11px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <!-- Card background (readable in both GitHub light & dark themes) -->
+  <rect x="1" y="1" width="918" height="298" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header labels -->
+  <text x="24" y="32" class="font kicker">MULTI-AGENT RAG ARCHITECTURE</text>
+  <text x="896" y="32" text-anchor="end" class="font meta">Shared budget &amp; verbatim offset verification</text>
+
+  <!-- Main horizontal pipeline (y=54..122) -->
+  <!-- Question -->
+  <rect x="24" y="64" width="88" height="48" rx="24" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="68" y="93" text-anchor="middle" class="font title">Question</text>
+
+  <line x1="112" y1="88" x2="140" y2="88" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Planner -->
+  <rect x="142" y="54" width="116" height="68" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="200" y="83" text-anchor="middle" class="font title">Planner</text>
+  <text x="200" y="102" text-anchor="middle" class="font sub">1–4 atomic needs</text>
+
+  <line x1="258" y1="88" x2="286" y2="88" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Parallel Workers -->
+  <rect x="288" y="54" width="136" height="68" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="356" y="83" text-anchor="middle" class="font title">Parallel Workers</text>
+  <text x="356" y="102" text-anchor="middle" class="font sub">isolated retrieval</text>
+
+  <line x1="424" y1="88" x2="452" y2="88" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Context Packer -->
+  <rect x="454" y="54" width="132" height="68" rx="9" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="520" y="83" text-anchor="middle" class="font title">Context Packer</text>
+  <text x="520" y="102" text-anchor="middle" class="font sub">parent + rescue</text>
+
+  <line x1="586" y1="88" x2="614" y2="88" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Writer -->
+  <rect x="616" y="54" width="116" height="68" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="674" y="83" text-anchor="middle" class="font title">Writer</text>
+  <text x="674" y="102" text-anchor="middle" class="font sub">grounded claims</text>
+
+  <line x1="732" y1="88" x2="760" y2="88" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <!-- Verifier (optional) -->
+  <rect x="762" y="54" width="134" height="68" rx="9" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="829" y="83" text-anchor="middle" class="font title">Verifier</text>
+  <text x="829" y="102" text-anchor="middle" class="font sub">optional audit</text>
+
+  <!-- Vertical connectors to retrieval layer -->
+  <line x1="356" y1="122" x2="356" y2="174" stroke="#64748b" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="364" y="152" class="font meta">search / expand</text>
+
+  <line x1="520" y1="122" x2="520" y2="174" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="528" y="152" class="font meta">rerank / offsets</text>
+
+  <!-- Shared Local Hybrid Retrieval Layer -->
+  <rect x="142" y="176" width="590" height="84" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="437" y="195" text-anchor="middle" class="font kicker">SHARED LOCAL HYBRID RETRIEVAL LAYER</text>
+
+  <rect x="162" y="206" width="196" height="40" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="260" y="230" text-anchor="middle" class="font box-sm">FTS5 BM25 + BGE-Small</text>
+
+  <line x1="358" y1="226" x2="394" y2="226" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="396" y="206" width="118" height="40" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="455" y="230" text-anchor="middle" class="font box-sm">RRF (k=60)</text>
+
+  <line x1="514" y1="226" x2="550" y2="226" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="552" y="206" width="160" height="40" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="632" y="230" text-anchor="middle" class="font box-sm">BGE-Reranker</text>
+
+  <!-- Compact footer -->
+  <text x="460" y="284" text-anchor="middle" class="font foot">Evaluated modes: single_agent (serial baseline)  ·  multi_agent  ·  multi_agent_verifier (paired via SQLite ledger)</text>
+</svg>
