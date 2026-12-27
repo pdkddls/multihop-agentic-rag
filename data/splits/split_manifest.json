@@ -1,0 +1,39 @@
+{
+  "qa_sha256": "03cfb4926461f868684903aadc8024447bdda5bb3f6804741424cce338515bff",
+  "seed": 42,
+  "dev": {
+    "path": "data/splits/dev.jsonl",
+    "split_sha256": "d1b410cc40895bcb",
+    "total_questions": 60,
+    "by_type_hop": {
+      "comparison_query|hop=2": 14,
+      "comparison_query|hop=3": 1,
+      "inference_query|hop=2": 4,
+      "inference_query|hop=3": 6,
+      "inference_query|hop=4": 5,
+      "null_query|hop=0": 15,
+      "temporal_query|hop=2": 14,
+      "temporal_query|hop=3": 1
+    }
+  },
+  "test": {
+    "path": "data/splits/test.jsonl",
+    "split_sha256": "03826da04cc10af0",
+    "total_questions": 200,
+    "unique_question_groups": 200,
+    "overlap_qids": 0,
+    "overlap_question_groups": 0,
+    "overlap_canonical_urls": 0,
+    "overlap_canonical_titles": 0,
+    "by_type_hop": {
+      "comparison_query|hop=2": 38,
+      "comparison_query|hop=3": 12,
+      "inference_query|hop=2": 14,
+      "inference_query|hop=3": 17,
+      "inference_query|hop=4": 19,
+      "null_query|hop=0": 50,
+      "temporal_query|hop=2": 38,
+      "temporal_query|hop=3": 12
+    }
+  }
+}

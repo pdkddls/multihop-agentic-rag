@@ -1,0 +1,60 @@
+paths:
+  raw_corpus: data/raw/corpus.json
+  raw_qa: data/raw/MultiHopRAG.json
+  kb_dir: data/kb
+  kb_sqlite: data/kb/kb.sqlite
+  kb_manifest: data/kb/kb_manifest.json
+  embeddings_npy: data/kb/embeddings.npy
+  chunk_ids_json: data/kb/chunk_ids.json
+  splits_dir: data/splits
+  runs_dir: runs
+  reports_dir: reports
+
+llm:
+  model: deepseek-flash
+  temperature: 0.0
+  max_output_tokens: 1024
+  timeout_seconds: 45.0
+  max_concurrency: 4
+  max_retries: 2
+  disable_thinking: true
+
+retrieval:
+  chunk_target_words: 180
+  chunk_overlap_words: 30
+  chunk_max_chars: 1600
+  bm25_weights: [2.0, 0.5, 1.0] # title, source, body
+  embedding_model: BAAI/bge-small-en-v1.5
+  reranker_model: BAAI/bge-reranker-base
+  bge_query_instruction: "Represent this sentence for searching relevant passages: "
+  bm25_candidates: 40
+  dense_candidates: 40
+  rrf_k: 60
+  rerank_candidates: 24
+  max_chunks_per_doc_in_topk: 2
+  device: auto
+  batch_size: 64
+
+budget:
+  max_searches: 4
+  max_chunks: 16
+  max_window_reads: 1
+  max_evidence: 16
+  max_llm_calls: 7
+  max_wall_time_seconds: 90.0
+  per_search_k_cap: 4
+  first_round_per_worker_k: 4
+  followup_k: 4
+  single_agent_default_k: 4
+  max_visible_windows: 6
+  max_evidence_context_tokens: 2400
+
+verifier:
+  allow_alternative: true
+
+eval:
+  seed: 42
+  sample_dev_per_type: 15   # 60 dev questions (4 types x 15)
+  sample_diag_per_type: 30  # 120 internal exclusion/diagnostic questions
+  sample_test_per_type: 50  # 200 held-out test questions (4 types x 50)
+  bootstrap_samples: 2000

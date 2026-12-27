@@ -1,0 +1,298 @@
+{
+  "run_id": "dev",
+  "split_name": "dev",
+  "target_questions": 60,
+  "common_paired_questions": 60,
+  "missing_by_mode": {
+    "single_agent": 0,
+    "multi_agent": 0,
+    "multi_agent_verifier": 0
+  },
+  "cd_pairing_mismatches": 0,
+  "shared_execution_cost_rmb": {
+    "idle": 1.081,
+    "peak": 2.1622,
+    "verifier_incremental_idle": 0.1404
+  },
+  "gold_alignment": {
+    "total_gold_items": 108,
+    "url_aligned_rate": 1.0,
+    "fact_aligned_rate": 1.0
+  },
+  "modes": {
+    "single_agent": {
+      "n_questions": 60,
+      "primary_micro_acc": 0.7833,
+      "primary_macro_acc": 0.7833,
+      "lenient_substring_acc": 0.7833,
+      "answered_precision": 0.8205,
+      "answered_coverage": 0.65,
+      "wrong_among_answered_rate": 0.1795,
+      "by_type_primary_acc": {
+        "inference_query": 0.8,
+        "comparison_query": 0.8,
+        "temporal_query": 0.5333,
+        "null_query": 1.0
+      },
+      "status_counts": {
+        "answered": 39,
+        "abstained": 20,
+        "error": 1
+      },
+      "verifier_decisions": null,
+      "null_metrics": {
+        "total": 15,
+        "correct_abstain_rate": 1.0,
+        "false_answer_rate": 0.0,
+        "error_rate": 0.0
+      },
+      "answerable_metrics": {
+        "total": 45,
+        "over_abstain_rate": 0.1111,
+        "error_rate": 0.0222,
+        "full_doc_in_evidence_count": 30,
+        "full_doc_in_evidence_but_wrong_rate": 0.1667
+      },
+      "retrieval_stages": {
+        "retrieved": {
+          "doc_recall": 0.9204,
+          "full_doc_recall": 0.8667,
+          "fact_recall": 0.8037,
+          "full_fact_recall": 0.6667
+        },
+        "evidence_pool": {
+          "doc_recall": 0.8259,
+          "full_doc_recall": 0.6667,
+          "fact_recall": 0.6333,
+          "full_fact_recall": 0.4
+        },
+        "final_citations": {
+          "doc_recall": 0.7759,
+          "full_doc_recall": 0.6667,
+          "fact_recall": 0.5889,
+          "full_fact_recall": 0.4
+        }
+      },
+      "quote_verification": {
+        "submitted": 101,
+        "accepted": 97,
+        "accept_rate": 0.9604,
+        "stored_integrity_rate": 1.0
+      },
+      "efficiency": {
+        "avg_searches": 2.45,
+        "max_searches": 4,
+        "avg_logical_llm_calls": 3.45,
+        "max_logical_llm_calls": 5,
+        "avg_raw_llm_attempts": 3.63,
+        "max_raw_llm_attempts": 6,
+        "cap_violations": 0,
+        "total_prompt_tokens": 611122,
+        "total_completion_tokens": 18175,
+        "total_cached_tokens": 191104,
+        "total_cost_rmb_idle": 0.4965,
+        "total_cost_rmb_peak": 0.9931,
+        "p50_latency_ms": 4149.4,
+        "p95_latency_ms": 6522.2,
+        "max_latency_ms": 7193.4
+      }
+    },
+    "multi_agent": {
+      "n_questions": 60,
+      "primary_micro_acc": 0.8667,
+      "primary_macro_acc": 0.8667,
+      "lenient_substring_acc": 0.8667,
+      "answered_precision": 0.881,
+      "answered_coverage": 0.7,
+      "wrong_among_answered_rate": 0.119,
+      "by_type_primary_acc": {
+        "inference_query": 0.8667,
+        "comparison_query": 0.8667,
+        "temporal_query": 0.7333,
+        "null_query": 1.0
+      },
+      "status_counts": {
+        "answered": 42,
+        "abstained": 17,
+        "error": 1
+      },
+      "verifier_decisions": null,
+      "null_metrics": {
+        "total": 15,
+        "correct_abstain_rate": 1.0,
+        "false_answer_rate": 0.0,
+        "error_rate": 0.0
+      },
+      "answerable_metrics": {
+        "total": 45,
+        "over_abstain_rate": 0.0444,
+        "error_rate": 0.0222,
+        "full_doc_in_evidence_count": 38,
+        "full_doc_in_evidence_but_wrong_rate": 0.1316
+      },
+      "retrieval_stages": {
+        "retrieved": {
+          "doc_recall": 0.9222,
+          "full_doc_recall": 0.8444,
+          "fact_recall": 0.8185,
+          "full_fact_recall": 0.6222
+        },
+        "evidence_pool": {
+          "doc_recall": 0.9222,
+          "full_doc_recall": 0.8444,
+          "fact_recall": 0.7704,
+          "full_fact_recall": 0.5556
+        },
+        "final_citations": {
+          "doc_recall": 0.8963,
+          "full_doc_recall": 0.8444,
+          "fact_recall": 0.7537,
+          "full_fact_recall": 0.5556
+        }
+      },
+      "quote_verification": {
+        "submitted": 169,
+        "accepted": 166,
+        "accept_rate": 0.9822,
+        "stored_integrity_rate": 1.0
+      },
+      "efficiency": {
+        "avg_searches": 2.6,
+        "max_searches": 4,
+        "avg_logical_llm_calls": 4.38,
+        "max_logical_llm_calls": 6,
+        "avg_raw_llm_attempts": 4.42,
+        "max_raw_llm_attempts": 6,
+        "cap_violations": 0,
+        "total_prompt_tokens": 539557,
+        "total_completion_tokens": 40986,
+        "total_cached_tokens": 264689,
+        "total_cost_rmb_idle": 0.4441,
+        "total_cost_rmb_peak": 0.8882,
+        "p50_latency_ms": 5501.1,
+        "p95_latency_ms": 8690.2,
+        "max_latency_ms": 8973.9
+      }
+    },
+    "multi_agent_verifier": {
+      "n_questions": 60,
+      "primary_micro_acc": 0.8667,
+      "primary_macro_acc": 0.8667,
+      "lenient_substring_acc": 0.8667,
+      "answered_precision": 0.881,
+      "answered_coverage": 0.7,
+      "wrong_among_answered_rate": 0.119,
+      "by_type_primary_acc": {
+        "inference_query": 0.8667,
+        "comparison_query": 0.8667,
+        "temporal_query": 0.7333,
+        "null_query": 1.0
+      },
+      "status_counts": {
+        "answered": 42,
+        "abstained": 17,
+        "error": 1
+      },
+      "verifier_decisions": {
+        "keep_draft": 42,
+        "kept_abstention": 2,
+        "skipped_empty": 15,
+        "upstream_error": 1
+      },
+      "null_metrics": {
+        "total": 15,
+        "correct_abstain_rate": 1.0,
+        "false_answer_rate": 0.0,
+        "error_rate": 0.0
+      },
+      "answerable_metrics": {
+        "total": 45,
+        "over_abstain_rate": 0.0444,
+        "error_rate": 0.0222,
+        "full_doc_in_evidence_count": 38,
+        "full_doc_in_evidence_but_wrong_rate": 0.1316
+      },
+      "retrieval_stages": {
+        "retrieved": {
+          "doc_recall": 0.9222,
+          "full_doc_recall": 0.8444,
+          "fact_recall": 0.8185,
+          "full_fact_recall": 0.6222
+        },
+        "evidence_pool": {
+          "doc_recall": 0.9222,
+          "full_doc_recall": 0.8444,
+          "fact_recall": 0.7704,
+          "full_fact_recall": 0.5556
+        },
+        "final_citations": {
+          "doc_recall": 0.8963,
+          "full_doc_recall": 0.8444,
+          "fact_recall": 0.7537,
+          "full_fact_recall": 0.5556
+        }
+      },
+      "quote_verification": {
+        "submitted": 169,
+        "accepted": 166,
+        "accept_rate": 0.9822,
+        "stored_integrity_rate": 1.0
+      },
+      "efficiency": {
+        "avg_searches": 2.6,
+        "max_searches": 4,
+        "avg_logical_llm_calls": 5.12,
+        "max_logical_llm_calls": 7,
+        "avg_raw_llm_attempts": 5.15,
+        "max_raw_llm_attempts": 7,
+        "cap_violations": 0,
+        "total_prompt_tokens": 698995,
+        "total_completion_tokens": 48620,
+        "total_cached_tokens": 315249,
+        "total_cost_rmb_idle": 0.5845,
+        "total_cost_rmb_peak": 1.1691,
+        "p50_latency_ms": 6519.2,
+        "p95_latency_ms": 10032.2,
+        "max_latency_ms": 10869.0
+      }
+    }
+  },
+  "verifier_net_gain": {
+    "observable_changes": 0,
+    "fix_count": 0,
+    "regression_count": 0,
+    "net_gain_count": 0,
+    "net_gain_rate": 0.0,
+    "null_fixes": 0,
+    "alternative_answer_fixes": 0,
+    "answerable_over_rejections": 0,
+    "transitions": {
+      "unchanged": 60
+    },
+    "shadow_rescues": {}
+  },
+  "all_missing_gate": {
+    "total_triggered": 15,
+    "null_protected": 15
+  },
+  "paired_bootstrap_95ci": {
+    "multi_agent_vs_single_agent": {
+      "n_paired": 60,
+      "diff_mean": 0.0833,
+      "ci_low": 0.0,
+      "ci_high": 0.1667
+    },
+    "multi_agent_verifier_vs_multi_agent": {
+      "n_paired": 60,
+      "diff_mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "multi_agent_verifier_vs_single_agent": {
+      "n_paired": 60,
+      "diff_mean": 0.0833,
+      "ci_low": 0.0,
+      "ci_high": 0.1667
+    }
+  }
+}
